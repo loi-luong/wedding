@@ -18,6 +18,8 @@
   <meta name="twitter:title" content="Thiệp Cưới Văn Lợi &amp; Huyền Lương — 17.01.2027" />
   <meta name="twitter:description" content="Trân trọng kính mời Quý Khách tới dự lễ thành hôn của Văn Lợi &amp; Huyền Lương — Ngày 17.01.2027." />
   <meta name="twitter:image" content="https://loi-luong.github.io/wedding/assets/1-web.jpg" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <style>
     @font-face {
       font-family: 'BucThu';
@@ -150,7 +152,7 @@
     #canvas-wrap {
       width: 100%;
       max-width: 800px;
-      height: 7467px;
+      height: 7517px;
       margin: 0 auto;
       position: relative;
     }
@@ -160,7 +162,7 @@
       top: 0;
       left: 0;
       width: 500px;
-      height: 7467px;
+      height: 7517px;
       background-color: var(--paper);
       background-image:
         radial-gradient(circle at 100% 0%, rgba(253, 222, 230, .28) 0%, transparent 40%),
@@ -1206,12 +1208,104 @@
       border-radius: 8px;
       border: 1px solid #eee;
       margin-bottom: 6px;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+
+    .qr-card img:hover {
+      transform: scale(1.03);
+    }
+
+    .qr-download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 8px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      background: #5d041e;
+      color: #ffffff;
+      font-family: 'Lora Regular', serif;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .qr-download-btn:hover {
+      background: #7c082a;
+      transform: translateY(-1px);
     }
 
     .qr-card p {
       font-size: 13px;
       color: #444;
       line-height: 1.4;
+    }
+
+    /* Custom Leaflet Map Markers */
+    .zl-map-pin {
+      background: transparent;
+      border: none;
+    }
+
+    .zl-pin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-family: 'Lora Regular', serif;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+      border: 2px solid #ffffff;
+      transform: translate(-50%, -100%);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .zl-pin-badge::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -7px;
+      transform: translateX(-50%);
+      border-width: 6px 5px 0 5px;
+      border-style: solid;
+    }
+
+    .zl-pin-badge.groom {
+      background: #5d041e;
+      color: #f9e8c9;
+    }
+
+    .zl-pin-badge.groom::after {
+      border-color: #5d041e transparent transparent transparent;
+    }
+
+    .zl-pin-badge.bride {
+      background: #c2185b;
+      color: #ffffff;
+    }
+
+    .zl-pin-badge.bride::after {
+      border-color: #c2185b transparent transparent transparent;
+    }
+
+    .zl-pin-badge.user {
+      background: #1565c0;
+      color: #ffffff;
+      font-size: 11px;
+      padding: 3px 8px;
+    }
+
+    .zl-pin-badge.user::after {
+      border-color: #1565c0 transparent transparent transparent;
     }
   </style>
 </head>
@@ -1380,7 +1474,7 @@
         </div>
 
         <div id="node-7dN3KM6prr" class="craft-node text-node "
-          style="position:absolute;top:7259.98px;left:-0.2px;width:500px;height:auto;z-index:11">
+          style="position:absolute;top:7309.98px;left:-0.2px;width:500px;height:auto;z-index:11">
           <div class="anim-target " data-anim="fadeInUp" data-dur="1.5" data-delay="0.5"
             style="position:relative;width:100%;height:auto;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background-color:transparent">
             <div class="text-content"
@@ -1666,7 +1760,7 @@
         </div>
 
         <div id="node-H-Hn6xsZEZ" class="craft-node text-node "
-          style="position:absolute;top:7340.72px;left:14.53px;width:471px;height:auto;z-index:41">
+          style="position:absolute;top:7390.72px;left:14.53px;width:471px;height:auto;z-index:41">
           <div class="anim-target " data-anim="fadeInUp" data-dur="1.5" data-delay="0.5"
             style="position:relative;width:100%;height:auto;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background-color:transparent">
             <div class="text-content"
@@ -1883,7 +1977,7 @@
         </div>
 
         <div id="node-iRy87S-vJp" class="craft-node photo-node"
-          style="position:absolute;top:7103.49px;left:0px;width:500px;height:366px;z-index:0">
+          style="position:absolute;top:7153.49px;left:0px;width:500px;height:366px;z-index:0">
           <div class="anim-target "
             style="position:relative;width:100%;height:100%;box-sizing:border-box;background-color:transparent">
             <div class="photo-bg"
@@ -2002,7 +2096,7 @@
         </div>
 
         <div id="node-dG254FA8ak" class="craft-node geo-node"
-          style="position:absolute;top:7248.84px;left:0px;width:500px;height:221px;z-index:1">
+          style="position:absolute;top:7298.84px;left:0px;width:500px;height:221px;z-index:1">
           <div class="anim-target"
             style="width:100%;height:100%;box-sizing:border-box;background:linear-gradient(180deg, rgba(0, 0, 0, 0.00) 0%, rgba(0, 0, 0, 0.30) 100%)">
           </div>
@@ -2211,13 +2305,17 @@
             <div class="qr-grid" style="grid-template-columns:1fr 1fr;gap:12px;">
               <div class="qr-card" style="padding:10px;">
                 <h4 style="font-size:14px;">Chú Rể: Văn Lợi</h4>
-                <img src="./tk1.jpg" alt="QR Chú Rể Văn Lợi" style="max-width:140px;" />
+                <img src="./tk1.jpg" alt="QR Chú Rể Văn Lợi" style="max-width:140px;"
+                  onclick="openQrZoom('./tk1.jpg', 'Chú Rể: Văn Lợi', 'QR-Chu-Re-Van-Loi.jpg')" />
                 <p style="font-size:12px;">SĐT: <a href="tel:0968925058" style="color:#5d041e;font-weight:600;text-decoration:none">0968 925 058</a></p>
+                <a class="qr-download-btn" href="./tk1.jpg" download="QR-Chu-Re-Van-Loi.jpg" onclick="stopAutoScrollOnUserAction()">Tải ảnh QR</a>
               </div>
               <div class="qr-card" style="padding:10px;">
                 <h4 style="font-size:14px;">Cô Dâu: Huyền Lương</h4>
-                <img src="./tk2.jpg" alt="QR Cô Dâu Huyền Lương" style="max-width:140px;" />
+                <img src="./tk2.jpg" alt="QR Cô Dâu Huyền Lương" style="max-width:140px;"
+                  onclick="openQrZoom('./tk2.jpg', 'Cô Dâu: Huyền Lương', 'QR-Co-Dau-Huyen-Luong.jpg')" />
                 <p style="font-size:12px;">SĐT: <a href="tel:0965462185" style="color:#5d041e;font-weight:600;text-decoration:none">0965 462 185</a></p>
+                <a class="qr-download-btn" href="./tk2.jpg" download="QR-Co-Dau-Huyen-Luong.jpg" onclick="stopAutoScrollOnUserAction()">Tải ảnh QR</a>
               </div>
             </div>
           </div>
@@ -2344,17 +2442,35 @@
         <div class="qr-grid">
           <div class="qr-card">
             <h4>Chú Rể: Văn Lợi</h4>
-            <img src="./tk1.jpg" alt="QR Chú Rể Văn Lợi" />
+            <img src="./tk1.jpg" alt="QR Chú Rể Văn Lợi"
+              onclick="openQrZoom('./tk1.jpg', 'Chú Rể: Văn Lợi', 'QR-Chu-Re-Van-Loi.jpg')" />
             <p>SĐT: <a href="tel:0968925058" style="color:#5d041e;font-weight:600;text-decoration:none">0968 925 058</a>
             </p>
+            <a class="qr-download-btn" href="./tk1.jpg" download="QR-Chu-Re-Van-Loi.jpg" onclick="stopAutoScrollOnUserAction()">Tải ảnh QR</a>
           </div>
           <div class="qr-card">
             <h4>Cô Dâu: Huyền Lương</h4>
-            <img src="./tk2.jpg" alt="QR Cô Dâu Huyền Lương" />
+            <img src="./tk2.jpg" alt="QR Cô Dâu Huyền Lương"
+              onclick="openQrZoom('./tk2.jpg', 'Cô Dâu: Huyền Lương', 'QR-Co-Dau-Huyen-Luong.jpg')" />
             <p>SĐT: <a href="tel:0965462185" style="color:#5d041e;font-weight:600;text-decoration:none">0965 462 185</a>
             </p>
+            <a class="qr-download-btn" href="./tk2.jpg" download="QR-Co-Dau-Huyen-Luong.jpg" onclick="stopAutoScrollOnUserAction()">Tải ảnh QR</a>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Zoom Lightbox Modal -->
+  <div class="zl-modal-backdrop" id="qrZoomModal" style="z-index:10050;" onclick="if(event.target===this)closeQrZoom()">
+    <div class="zl-modal-box" style="max-width:420px;">
+      <div class="zl-modal-header">
+        <span id="qrZoomTitle">Mã QR Quà Mừng</span>
+        <button class="zl-modal-close" onclick="closeQrZoom()">&times;</button>
+      </div>
+      <div class="zl-modal-body" style="text-align:center;">
+        <img id="qrZoomImg" src="" alt="QR Phóng To" style="width:100%;max-width:340px;max-height:65vh;object-fit:contain;border-radius:10px;border:1px solid #ead8dd;display:block;margin:0 auto 12px;" />
+        <a id="qrZoomDownload" class="qr-download-btn" href="./tk1.jpg" download="QR.jpg" style="padding:9px 18px;font-size:14px;">Tải ảnh QR xuống máy</a>
       </div>
     </div>
   </div>
@@ -2377,22 +2493,18 @@
             Nhà Gái
           </button>
         </div>
-        <p id="mapModalSub" style="text-align:center;font-size:14px;margin-bottom:10px;color:#222;">
+        <p id="mapModalSub" style="text-align:center;font-size:14px;margin-bottom:8px;color:#222;">
           <strong>Tư gia Nhà Trai — Thôn Xuân Giang, Hoằng Thanh, Thanh Hóa</strong>
         </p>
-        <div id="mapWrapGroom" style="border-radius:10px;overflow:hidden;border:1px solid #ddd;margin-bottom:12px;">
-          <iframe
-            src="https://maps.google.com/maps?q=RWC4%2BP99%20Ho%E1%BA%B1ng%20Thanh%2C%20Thanh%20H%C3%B3a%2C%20Vi%E1%BB%87t%20Nam&output=embed"
-            width="100%" height="270" style="border:0;display:block;" allowfullscreen loading="lazy">
-          </iframe>
+        <div style="text-align:center;margin-bottom:10px;">
+          <button type="button" id="btnLocateRoute" onclick="requestUserLocationAndRoute(false)"
+            style="display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid #d9b8c2;background:#fdf0f4;color:#5d041e;font-family:'Lora Regular',serif;font-size:12.5px;font-weight:600;cursor:pointer;">
+            📍 Lấy vị trí của tôi để chỉ đường
+          </button>
+          <div id="mapGeoStatus" style="font-size:12px;color:#666;margin-top:5px;min-height:16px;"></div>
         </div>
-        <div id="mapWrapBride"
-          style="display:none;border-radius:10px;overflow:hidden;border:1px solid #ddd;margin-bottom:12px;">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d663.5489270324164!2d105.90917393026992!3d19.814568328730108!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1svi!2s!4v1793815396699!5m2!1svi!2s"
-            width="100%" height="270" style="border:0;display:block;" allowfullscreen loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin">
-          </iframe>
+        <div id="mapWrapInteractive" style="border-radius:10px;overflow:hidden;border:1px solid #ddd;margin-bottom:12px;">
+          <div id="weddingLeafletMap" style="width:100%;height:290px;background:#f7eef1;"></div>
         </div>
         <a id="mapModalLink" href="https://maps.app.goo.gl/tTxJtuPgMLyUtCCk9" target="_blank" rel="noopener"
           style="display:block;text-align:center;background:#5d041e;color:#fff;text-decoration:none;padding:11px;border-radius:8px;font-weight:600;font-size:14.5px;">
@@ -2423,7 +2535,7 @@
         scaler.style.transform = 'scale(' + scale + ')';
       }
       wrap.style.width = vw + 'px';
-      wrap.style.height = Math.ceil(7467 * scale) + 'px';
+      wrap.style.height = Math.ceil(7517 * scale) + 'px';
       syncGiftSectionPosition();
     }
     function syncGiftSectionPosition() {
@@ -2610,14 +2722,216 @@
     function closeGiftModal() {
       document.getElementById('giftModal').classList.remove('open');
     }
+    function openQrZoom(src, title, filename) {
+      stopAutoScrollOnUserAction();
+      const modal = document.getElementById('qrZoomModal');
+      const img = document.getElementById('qrZoomImg');
+      const titleEl = document.getElementById('qrZoomTitle');
+      const dl = document.getElementById('qrZoomDownload');
+      if (img) img.src = src;
+      if (titleEl) titleEl.textContent = title || 'Mã QR Quà Mừng';
+      if (dl) {
+        dl.href = src;
+        dl.setAttribute('download', filename || 'QR.jpg');
+      }
+      if (modal) modal.classList.add('open');
+    }
+    function closeQrZoom() {
+      document.getElementById('qrZoomModal')?.classList.remove('open');
+    }
+    function shouldStopScrollTarget(target) {
+      if (!target || !target.closest) return false;
+      if (target.closest('#node-UMhVqnCR3q, #node-gift-section, #node-2CxL6I5WMt, #node-9nTWaf4Zlg')) {
+        return true;
+      }
+      const node = target.closest('.craft-node');
+      if (node) {
+        const top = parseFloat(node.style.top || '0');
+        if (top >= 2580 && top <= 3340) return true;
+      }
+      return false;
+    }
+    ['pointerdown', 'focusin', 'click'].forEach(evt => {
+      document.addEventListener(evt, (e) => {
+        if (shouldStopScrollTarget(e.target)) {
+          stopAutoScrollOnUserAction();
+        }
+      }, { passive: true });
+    });
+    const MAP_DESTINATIONS = {
+      groom: {
+        label: 'Tư gia Nhà Trai — Thôn Xuân Giang, Hoằng Thanh, Thanh Hóa',
+        lat: 19.8217519,
+        lng: 105.9058805,
+        destQuery: 'RWC4+P99 Hoằng Thanh, Thanh Hóa, Việt Nam',
+        waypoints: ['19.824111,105.908222', '19.82075,105.908833']
+      },
+      bride: {
+        label: 'Tư gia Nhà Gái — Thôn Xuân Giang, Hoằng Thanh, Thanh Hóa',
+        lat: 19.8145683,
+        lng: 105.9091739,
+        destQuery: '19.814568328730108,105.90917393026992',
+        waypoints: []
+      }
+    };
+    let currentMapSide = 'groom';
+    let userCoords = null;
+    let leafletMap = null;
+    let groomMarker = null;
+    let brideMarker = null;
+    let userMarker = null;
+    let routeLayer = null;
+
+    function makeMapPin(cls, text) {
+      return L.divIcon({
+        className: 'zl-map-pin',
+        html: '<div class="zl-pin-badge ' + cls + '">' + text + '</div>',
+        iconSize: [0, 0],
+        iconAnchor: [0, 0]
+      });
+    }
+
+    function initLeafletMap() {
+      if (leafletMap || typeof L === 'undefined') return;
+      const g = MAP_DESTINATIONS.groom;
+      const b = MAP_DESTINATIONS.bride;
+      leafletMap = L.map('weddingLeafletMap', { zoomControl: true }).setView([g.lat, g.lng], 16);
+      L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=vi&x={x}&y={y}&z={z}', {
+        subdomains: ['0', '1', '2', '3'],
+        maxZoom: 20,
+        attribution: '&copy; Google Maps'
+      }).addTo(leafletMap);
+
+      groomMarker = L.marker([g.lat, g.lng], { icon: makeMapPin('groom', '🏠 Nhà Trai') }).addTo(leafletMap);
+      groomMarker.on('click', () => switchMapTab('groom'));
+
+      brideMarker = L.marker([b.lat, b.lng], { icon: makeMapPin('bride', '💐 Nhà Gái') }).addTo(leafletMap);
+      brideMarker.on('click', () => switchMapTab('bride'));
+    }
+
+    async function drawLeafletRoute(side) {
+      if (!leafletMap || typeof L === 'undefined') return;
+      const cfg = MAP_DESTINATIONS[side] || MAP_DESTINATIONS.groom;
+      if (routeLayer) {
+        leafletMap.removeLayer(routeLayer);
+        routeLayer = null;
+      }
+
+      if (!userCoords) {
+        leafletMap.setView([cfg.lat, cfg.lng], 16, { animate: true });
+        return;
+      }
+
+      const uLat = parseFloat(userCoords.lat);
+      const uLng = parseFloat(userCoords.lng);
+      if (userMarker) {
+        userMarker.setLatLng([uLat, uLng]);
+      } else {
+        userMarker = L.marker([uLat, uLng], { icon: makeMapPin('user', '📍 Vị trí của bạn') }).addTo(leafletMap);
+      }
+
+      const pts = [[uLat, uLng]];
+      (cfg.waypoints || []).forEach(wp => {
+        const [wLat, wLng] = wp.split(',').map(Number);
+        if (!isNaN(wLat) && !isNaN(wLng)) pts.push([wLat, wLng]);
+      });
+      pts.push([cfg.lat, cfg.lng]);
+
+      try {
+        const coordsStr = pts.map(p => p[1] + ',' + p[0]).join(';');
+        const res = await fetch('https://router.project-osrm.org/route/v1/driving/' + coordsStr + '?overview=full&geometries=geojson');
+        const json = await res.json();
+        if (json && json.routes && json.routes[0] && json.routes[0].geometry) {
+          routeLayer = L.geoJSON(json.routes[0].geometry, {
+            style: { color: side === 'bride' ? '#c2185b' : '#5d041e', weight: 5, opacity: 0.88 }
+          }).addTo(leafletMap);
+          leafletMap.fitBounds(routeLayer.getBounds(), { padding: [36, 36] });
+          return;
+        }
+      } catch (err) { /* fallback to straight polyline */ }
+
+      routeLayer = L.polyline(pts, {
+        color: side === 'bride' ? '#c2185b' : '#5d041e',
+        weight: 4,
+        dashArray: '8, 6',
+        opacity: 0.85
+      }).addTo(leafletMap);
+      leafletMap.fitBounds(routeLayer.getBounds(), { padding: [36, 36] });
+    }
+
+    function updateMapRoute(side) {
+      const cfg = MAP_DESTINATIONS[side] || MAP_DESTINATIONS.groom;
+      const link = document.getElementById('mapModalLink');
+      const destEnc = encodeURIComponent(cfg.destQuery);
+      const wps = cfg.waypoints || [];
+      const wpQuery = wps.length ? '&waypoints=' + encodeURIComponent(wps.join('|')) : '';
+
+      if (userCoords) {
+        const originStr = userCoords.lat + ',' + userCoords.lng;
+        if (link) {
+          link.href = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(originStr) + '&destination=' + destEnc + wpQuery + '&travelmode=driving';
+        }
+      } else if (link) {
+        link.href = 'https://www.google.com/maps/dir/?api=1&destination=' + destEnc + wpQuery + '&travelmode=driving';
+      }
+
+      if (document.getElementById('mapModal')?.classList.contains('open')) {
+        initLeafletMap();
+        if (groomMarker && brideMarker) {
+          groomMarker.setZIndexOffset(side === 'bride' ? 0 : 1000);
+          brideMarker.setZIndexOffset(side === 'bride' ? 1000 : 0);
+        }
+        setTimeout(() => {
+          if (leafletMap) leafletMap.invalidateSize();
+          drawLeafletRoute(side);
+        }, 60);
+      }
+    }
+
+    function requestUserLocationAndRoute(autoTrigger = false) {
+      const statusEl = document.getElementById('mapGeoStatus');
+      const btn = document.getElementById('btnLocateRoute');
+      if (!navigator.geolocation) {
+        if (statusEl && !autoTrigger) {
+          statusEl.textContent = 'Trình duyệt không hỗ trợ định vị. Bấm nút bên dưới để mở Google Maps.';
+        }
+        return;
+      }
+      if (statusEl) statusEl.textContent = 'Đang lấy vị trí hiện tại của bạn...';
+      if (btn) btn.disabled = true;
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userCoords = {
+            lat: pos.coords.latitude.toFixed(6),
+            lng: pos.coords.longitude.toFixed(6)
+          };
+          if (btn) btn.disabled = false;
+          if (statusEl) {
+            statusEl.style.color = '#1b6e32';
+            statusEl.textContent = 'Đã lấy vị trí của bạn — đang hiển thị tuyến đường.';
+          }
+          updateMapRoute(currentMapSide);
+        },
+        () => {
+          if (btn) btn.disabled = false;
+          if (statusEl) {
+            statusEl.style.color = '#666';
+            statusEl.textContent = autoTrigger
+              ? 'Bấm "Lấy vị trí của tôi" hoặc mở Google Maps để chỉ đường.'
+              : 'Chưa được cấp quyền vị trí. Vui lòng bật GPS hoặc mở Google Maps bên dưới.';
+          }
+        },
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+      );
+    }
+
     function switchMapTab(side) {
-      const isBride = side === 'bride';
+      currentMapSide = side === 'bride' ? 'bride' : 'groom';
+      const isBride = currentMapSide === 'bride';
       const tabG = document.getElementById('tabMapGroom');
       const tabB = document.getElementById('tabMapBride');
-      const wrapG = document.getElementById('mapWrapGroom');
-      const wrapB = document.getElementById('mapWrapBride');
       const sub = document.getElementById('mapModalSub');
-      const link = document.getElementById('mapModalLink');
       if (tabG && tabB) {
         tabG.style.background = isBride ? '#fdf0f4' : '#5d041e';
         tabG.style.color = isBride ? '#5d041e' : '#ffffff';
@@ -2626,25 +2940,18 @@
         tabB.style.color = isBride ? '#ffffff' : '#5d041e';
         tabB.style.borderColor = isBride ? '#5d041e' : '#e6cbd3';
       }
-      if (wrapG && wrapB) {
-        wrapG.style.display = isBride ? 'none' : 'block';
-        wrapB.style.display = isBride ? 'block' : 'none';
-      }
       if (sub) {
-        sub.innerHTML = isBride
-          ? '<strong>Tư gia Nhà Gái — Thôn Xuân Giang, Hoằng Thanh, Thanh Hóa</strong>'
-          : '<strong>Tư gia Nhà Trai — Thôn Xuân Giang, Hoằng Thanh, Thanh Hóa</strong>';
+        sub.innerHTML = '<strong>' + MAP_DESTINATIONS[currentMapSide].label + '</strong>';
       }
-      if (link) {
-        link.href = isBride
-          ? 'https://www.google.com/maps/search/?api=1&query=19.814568328730108,105.90917393026992'
-          : 'https://maps.app.goo.gl/tTxJtuPgMLyUtCCk9';
-      }
+      updateMapRoute(currentMapSide);
     }
     function openMapModal(side = 'groom') {
       stopAutoScrollOnUserAction();
-      switchMapTab(side);
       document.getElementById('mapModal').classList.add('open');
+      switchMapTab(side);
+      if (!userCoords) {
+        requestUserLocationAndRoute(true);
+      }
     }
     function closeMapModal() {
       document.getElementById('mapModal').classList.remove('open');

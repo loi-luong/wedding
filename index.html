@@ -594,7 +594,13 @@
     /* === HIỆU ỨNG MỞ THIỆP (OPENING GATE) & HIỂN THỊ PHẦN ĐẦU === */
     #opening-gate {
       position: fixed;
-      inset: 0;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 800px;
+      overflow: hidden;
       z-index: 20000;
       display: flex;
       align-items: center;
@@ -602,6 +608,7 @@
       perspective: 1400px;
       cursor: pointer;
       user-select: none;
+      box-shadow: 0 14px 45px rgba(217, 20, 46, .18), 0 0 0 1px rgba(242, 85, 122, .15);
       transition: visibility 0s linear 1.6s, opacity 0.4s ease 1.2s;
     }
 
@@ -622,6 +629,62 @@
       transition: transform 1.45s cubic-bezier(0.65, 0, 0.35, 1);
       will-change: transform;
       overflow: hidden;
+    }
+
+    .gate-door::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ebcb94' stroke-width='0.7' opacity='0.14'%3E%3Cpath d='M32 4 C38 14, 50 26, 60 32 C50 38, 38 50, 32 60 C26 50, 14 38, 4 32 C14 26, 26 14, 32 4 Z'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 64px 64px;
+      pointer-events: none;
+    }
+
+    .gate-corner {
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      pointer-events: none;
+      opacity: 0.72;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none'%3E%3Cpath d='M8 112 V20 C8 13, 13 8, 20 8 H112' stroke='%23ebcb94' stroke-width='1.5'/%3E%3Cpath d='M16 96 V26 C16 20, 20 16, 26 16 H96' stroke='%23ebcb94' stroke-width='0.9' opacity='0.7'/%3E%3Cpath d='M22 22 C36 22, 46 32, 46 46 C32 46, 22 36, 22 22 Z' stroke='%23ebcb94' stroke-width='1.2' fill='%23ebcb94' fill-opacity='0.12'/%3E%3Cpath d='M48 16 C62 18, 72 26, 76 36' stroke='%23ebcb94' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M16 48 C18 62, 26 72, 36 76' stroke='%23ebcb94' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='22' r='3' fill='%23ebcb94'/%3E%3Ccircle cx='82' cy='16' r='2' fill='%23ebcb94' opacity='0.8'/%3E%3Ccircle cx='16' cy='82' r='2' fill='%23ebcb94' opacity='0.8'/%3E%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+
+    .gate-corner.tl { top: 22px; left: 22px; }
+    .gate-corner.bl { bottom: 22px; left: 22px; transform: scaleY(-1); }
+    .gate-corner.tr { top: 22px; right: 22px; transform: scaleX(-1); }
+    .gate-corner.br { bottom: 22px; right: 22px; transform: scale(-1, -1); }
+
+    @media (max-width: 520px) {
+      .gate-corner { width: 78px; height: 78px; }
+      .gate-corner.tl, .gate-corner.bl { left: 16px; }
+      .gate-corner.tr, .gate-corner.br { right: 16px; }
+      .gate-corner.tl, .gate-corner.tr { top: 16px; }
+      .gate-corner.bl, .gate-corner.br { bottom: 16px; }
+    }
+
+    .gate-top-crest {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      color: rgba(249, 232, 201, 0.85);
+    }
+
+    .gate-top-label {
+      font-family: 'Lora Regular', serif;
+      font-size: 11px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+    }
+
+    .gate-divider {
+      width: 150px;
+      height: 16px;
+      margin-top: 10px;
+      opacity: 0.82;
     }
 
     .gate-door::after {
@@ -1157,14 +1220,35 @@
 
   <!-- Hiệu ứng Mở Thiệp Khi Vào Trang -->
   <div id="opening-gate" onclick="openWeddingCard()">
-    <div class="gate-door left"></div>
-    <div class="gate-door right"></div>
+    <div class="gate-door left">
+      <div class="gate-corner tl" aria-hidden="true"></div>
+      <div class="gate-corner bl" aria-hidden="true"></div>
+    </div>
+    <div class="gate-door right">
+      <div class="gate-corner tr" aria-hidden="true"></div>
+      <div class="gate-corner br" aria-hidden="true"></div>
+    </div>
     <div class="gate-center">
+      <div class="gate-top-crest" aria-hidden="true">
+        <svg width="86" height="22" viewBox="0 0 86 22" fill="none">
+          <path d="M4 11 H32 M54 11 H82" stroke="#ebcb94" stroke-width="0.9" opacity="0.7" />
+          <path d="M43 4 C45.5 1.5, 49.5 2.5, 49.5 6 C49.5 9.5, 43 13.5, 43 13.5 C43 13.5, 36.5 9.5, 36.5 6 C36.5 2.5, 40.5 1.5, 43 4 Z" fill="#ebcb94" opacity="0.9" />
+          <circle cx="34" cy="11" r="1.5" fill="#ebcb94" opacity="0.75" />
+          <circle cx="52" cy="11" r="1.5" fill="#ebcb94" opacity="0.75" />
+        </svg>
+        <div class="gate-top-label">Thiệp Mời Cưới</div>
+      </div>
       <div class="gate-names">Văn Lợi<br />&amp;<br />Huyền Lương</div>
       <div class="gate-seal-wrap">
         <img class="gate-seal-img" src="./assets/YogB7-uFCM.webp" alt="Wax Seal" />
       </div>
       <div class="gate-date">17 . 01 . 2027</div>
+      <svg class="gate-divider" viewBox="0 0 150 16" fill="none" aria-hidden="true">
+        <path d="M4 8 H58 M92 8 H146" stroke="#ebcb94" stroke-width="0.9" opacity="0.65" />
+        <path d="M75 2 L81 8 L75 14 L69 8 Z" stroke="#ebcb94" stroke-width="1" fill="#ebcb94" fill-opacity="0.22" />
+        <circle cx="62" cy="8" r="1.5" fill="#ebcb94" opacity="0.7" />
+        <circle cx="88" cy="8" r="1.5" fill="#ebcb94" opacity="0.7" />
+      </svg>
       <div class="gate-hint">Chạm để mở thiệp</div>
     </div>
   </div>
@@ -2455,6 +2539,7 @@
     function openWeddingCard() {
       if (cardIsOpened) return;
       cardIsOpened = true;
+      startMusic(true);
       window.scrollTo(0, 0);
       const gate = document.getElementById('opening-gate');
       if (gate) gate.classList.add('opened');
@@ -2466,19 +2551,15 @@
       }, 3200);
     }
 
-    // Tự động mở thiệp sau 1.1 giây nếu khách chưa chạm
-    setTimeout(() => {
-      openWeddingCard();
-    }, 1100);
-
-    function stopAutoScrollOnUserAction() {
+    function stopAutoScrollOnUserAction(e) {
+      if (e && e.target && e.target.closest && e.target.closest('#floatingToolbar, #musicBtn')) return;
       if (autoScrolling) {
         autoScrolling = false;
         if (scrollRaf) cancelAnimationFrame(scrollRaf);
       }
     }
     window.addEventListener('wheel', stopAutoScrollOnUserAction, { passive: true });
-    window.addEventListener('touchstart', stopAutoScrollOnUserAction, { passive: true });
+    window.addEventListener('touchmove', stopAutoScrollOnUserAction, { passive: true });
 
     function toggleAutoScroll() {
       autoScrolling = !autoScrolling;
@@ -2487,6 +2568,7 @@
       } else if (scrollRaf) {
         cancelAnimationFrame(scrollRaf);
       }
+      closeFabMenu();
     }
 
     // 6. Floating Menu & Modals

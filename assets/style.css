@@ -129,7 +129,7 @@
     #canvas-wrap {
       width: 100%;
       max-width: 800px;
-      height: 7517px;
+      height: 7901px;
       margin: 0 auto;
       position: relative;
     }
@@ -139,7 +139,7 @@
       top: 0;
       left: 0;
       width: 500px;
-      height: 7517px;
+      height: 7901px;
       background-color: var(--paper);
       background-image:
         radial-gradient(circle at 100% 0%, rgba(253, 222, 230, .28) 0%, transparent 40%),
